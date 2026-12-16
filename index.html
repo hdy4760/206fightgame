@@ -349,7 +349,7 @@ window.CHARS = [
     ult: { name: '메테오 스파이크', desc: '높이 띄운 공을 하늘에서 내리찍는다.' } },
   /* 히든 캐릭터: 메뉴에서 암호를 입력하면 열린다 */
   { id: 'jiwoo', name: '서지우 선생님', tag: '우리 반 담임 · 수학', hidden: true, hs: 'cover', h: 186, thick: 1.36, hp: 1300, spd: 5.5, pow: 1.22, reach: 1.8, color: 0x2fd6a0,
-    fit: { kind: 'scout', top: '#8e8e90', trim: '#747476', sleeve: 'short', bottom: '#22252c', shoes: '#15110e' },
+    fit: { kind: 'scout', top: '#17181b', trim: '#0e0f11', sleeve: 'short', bottom: '#2b2f37', shoes: '#15110e' },
     skills: [{ name: '쪽지 시험', desc: '기습 쪽지 시험을 낸다. 걸린 상대는 5초 동안 스킬을 쓰지 못한다. 맞으면 짧은 컷씬이 나온다.', cd: 9 }, { name: '출석부 스매시', desc: '뛰어들어 출석부로 내리친다. 맞으면 컷씬과 함께 쓰러진다.', cd: 7 }],
     ult: { name: '수학의 정석', desc: '칠판 앞에 세워 놓고 공식을 쏟아부은 뒤, 정석 책을 떨어뜨린다.' } }
 ];
@@ -789,23 +789,33 @@ window.CHARS = [
       g.fillStyle = 'rgba(90,40,25,.18)'; g.beginPath(); g.ellipse(cx, my + 24, 20, 6, 0, 0, 7); g.fill();
     });
   }
-  /* 등판 마크: 방패 위에 겹친 흰 날개와 파란 날개 */
-  function wingMark(g, x, y, s) {
-    g.save(); g.translate(x, y); g.scale(s, s); g.lineJoin = 'round';
-    const shield = () => { g.beginPath(); g.moveTo(-30, -38); g.lineTo(30, -38); g.lineTo(30, 6); g.quadraticCurveTo(28, 32, 0, 46); g.quadraticCurveTo(-28, 32, -30, 6); g.closePath(); };
-    shield(); g.fillStyle = '#565a63'; g.fill(); g.save(); g.clip();
-    const wing = (col, edge, dir) => {
-      g.save(); g.scale(dir, 1); g.translate(7, 36); g.fillStyle = col; g.strokeStyle = edge; g.lineWidth = 1.1;
-      for (let i = 0; i < 7; i++) { const a = -1.86 - i * 0.2, L = 68 - i * 6.5, wd = 6.4 - i * 0.3; g.save(); g.rotate(a); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(L * 0.45, -wd * 1.5, L, -wd * 0.2); g.quadraticCurveTo(L * 0.6, wd * 1.3, 0, wd * 0.5); g.closePath(); g.fill(); g.stroke(); g.restore(); }
+  /* 등판 마크: 흰 선으로 그린 방패와 엇갈린 두 날개 */
+  function wingMark(g, x, y, s, bg) {
+    g.save(); g.translate(x, y); g.scale(s, s); g.lineJoin = 'miter'; g.lineCap = 'round'; g.strokeStyle = '#f2f2f2'; g.fillStyle = bg;
+    const W = 34, T = -38, B = 43;
+    const shield = (k) => { g.beginPath(); g.moveTo(-W + k, T + k); g.lineTo(W - k, T + k); g.lineTo(W - k, 8); g.quadraticCurveTo(W - k, 28 - k * 0.4, 0, B - k * 1.25); g.quadraticCurveTo(-W + k, 28 - k * 0.4, -W + k, 8); g.closePath(); };
+    g.lineWidth = 1.5; shield(0); g.stroke();
+    g.lineWidth = 1.1; for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * 2.2, T + 3.2); g.lineTo(d * (W - 3.2), T + 3.2); g.lineTo(d * (W - 3.2), 8); g.quadraticCurveTo(d * (W - 3.2), 26.5, d * 2.2, B - 5.2); g.closePath(); g.stroke(); }
+    const wing = (dir) => {
+      g.save(); g.scale(dir, 1);
+      const Q = [21, 45], P = [-24, -46], dx = P[0] - Q[0], dy = P[1] - Q[1], L = Math.hypot(dx, dy), u = [dx / L, dy / L];
+      const rot = (v, a) => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)];
+      const N = 9, st = L * 0.08;
+      const blade = (px, py, d, len) => { g.beginPath(); g.moveTo(px, py); g.lineTo(px + u[0] * st, py + u[1] * st); g.lineTo(px + u[0] * st + d[0] * len, py + u[1] * st + d[1] * len); g.lineTo(px + d[0] * len * 0.78, py + d[1] * len * 0.78); g.closePath(); g.fill(); g.stroke(); };
+      g.lineWidth = 1.05;
+      for (let i = 0; i < N; i++) { const t = 0.2 + i * 0.08, px = Q[0] + dx * t, py = Q[1] + dy * t, pr = i < 3 ? 0.6 + 0.133 * i : 1 - 0.115 * (i - 3);
+        blade(px, py, rot(u, -0.8), 23 * pr); blade(px, py, rot(u, 0.62), 11.5 * pr); }
+      g.beginPath(); const e = 0.2 + N * 0.08, ex = Q[0] + dx * e, ey = Q[1] + dy * e, q = [-u[1], u[0]]; g.moveTo(ex - q[0] * 2.4, ey - q[1] * 2.4); g.lineTo(P[0], P[1]); g.lineTo(ex + q[0] * 2.4, ey + q[1] * 2.4); g.closePath(); g.fill(); g.stroke();
+      g.lineWidth = 1.3; g.beginPath(); g.moveTo(Q[0], Q[1]); g.lineTo(ex, ey); g.stroke();
       g.restore();
     };
-    wing('#f4f5f1', '#9aa0aa', 1); wing('#2c5fc6', '#173a86', -1);
-    g.restore(); shield(); g.strokeStyle = '#eceef2'; g.lineWidth = 3; g.stroke();
+    wing(-1); wing(1);
     g.restore();
   }
   function torsoTex(f) {
-    return ctex(256, 256, (g, w, h) => {
-      g.fillStyle = f.top; g.fillRect(0, 0, w, h); G.speckle(g, w, h, 9);
+    const S = f.kind === 'scout' ? 2 : 1;
+    return ctex(256 * S, 256 * S, (g, w, h) => {
+      g.fillStyle = f.top; g.fillRect(0, 0, w, h); G.speckle(g, w, h, 9); g.scale(S, S); w = 256; h = 256;
       const cx = 128, K = f.kind;
       g.textAlign = 'center'; g.textBaseline = 'middle';
       if (K === 'jersey') {
@@ -836,7 +846,7 @@ window.CHARS = [
         g.fillStyle = f.trim; g.fillRect(0, 196, w, 22);
       } else if (K === 'scout') {
         g.fillStyle = f.trim; g.fillRect(0, 0, w, 10); g.fillStyle = 'rgba(0,0,0,.1)'; g.fillRect(0, 236, w, 20);
-        wingMark(g, 0, 110, 1.3); wingMark(g, 256, 110, 1.3);
+        wingMark(g, 0, 108, 1.2, f.top); wingMark(g, 256, 108, 1.2, f.top);
       } else if (K === 'shirt') {
         g.strokeStyle = 'rgba(0,0,0,.22)'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx, 0); g.lineTo(cx, h); g.stroke();
         g.fillStyle = 'rgba(0,0,0,.3)'; for (let y = 60; y < 250; y += 34) { g.beginPath(); g.arc(cx + 8, y, 2.5, 0, 7); g.fill(); }
