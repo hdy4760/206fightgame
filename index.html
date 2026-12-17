@@ -159,9 +159,10 @@ button:focus-visible{outline:2px solid var(--p1);outline-offset:2px}
 .ug i{display:block;height:100%;width:100%;background:var(--hot);transform-origin:left center;transform:scaleX(0)}
 .side.r .ug i{transform-origin:right center}
 .ug.full i{background:#fff;animation:ugp .5s infinite alternate}
-.sg{display:flex;gap:5px;margin-top:7px;width:44%;transform:skewX(-14deg)}.sg i{flex:1;height:8px;box-shadow:0 0 0 2px #000;background:linear-gradient(90deg,#7dff9a var(--p,100%),rgba(0,0,0,.6) var(--p,100%))}
-.sg.no{animation:sgno .3s}@keyframes sgno{0%,100%{transform:skewX(-14deg)}25%{transform:skewX(-14deg) translateX(-5px)}75%{transform:skewX(-14deg) translateX(5px)}}.sg.no i{box-shadow:0 0 0 2px #ff5a5a}
+.sg{height:8px;margin-top:7px;width:56%;background:rgba(0,0,0,.6);box-shadow:0 0 0 2px #000;transform:skewX(-14deg);overflow:hidden}.sg i{display:block;height:100%;width:100%;background:linear-gradient(180deg,#b6ffc4,#4fe07a 60%,#1f9e4a);transform-origin:left center}.sg.low i{background:linear-gradient(180deg,#ffd0a0,#ff8a3a 60%,#c24a10)}
+.sg.no{animation:sgno .3s;box-shadow:0 0 0 2px #ff5a5a}@keyframes sgno{0%,100%{transform:skewX(-14deg)}25%{transform:skewX(-14deg) translateX(-5px)}75%{transform:skewX(-14deg) translateX(5px)}}
 #bDodge.dry{opacity:.4}
+.ht.du{opacity:.45}.ht.du b::after{content:' · 컷씬 중'}
 @keyframes ugp{to{background:var(--hot)}}
 .mid{text-align:center;min-width:64px}
 #timer{font-family:var(--disp);font-size:clamp(26px,7vw,38px);line-height:1;text-shadow:0 2px 0 #000}
@@ -244,7 +245,7 @@ button:focus-visible{outline:2px solid var(--p1);outline-offset:2px}
 </style>
 <div id="hud" hidden>
   <div class="bars">
-    <div class="side l"><div class="nm"><img id="f1" alt=""><span id="n1"></span><small>나</small><span class="bf" id="bf1"></span></div><div class="hp"><u id="hb1"></u><i id="h1"></i></div><div class="ug" id="ug1"><i id="u1"></i></div><div class="sg" id="sg1" title="스테미나"><i></i><i></i><i></i></div><div class="tm" id="tm1"></div><div class="combo" id="combo1"></div></div>
+    <div class="side l"><div class="nm"><img id="f1" alt=""><span id="n1"></span><small>나</small><span class="bf" id="bf1"></span></div><div class="hp"><u id="hb1"></u><i id="h1"></i></div><div class="ug" id="ug1"><i id="u1"></i></div><div class="sg" id="sg1" title="스테미나"><i id="sgi"></i></div><div class="tm" id="tm1"></div><div class="combo" id="combo1"></div></div>
     <div class="mid"><div id="timer">60</div><div class="pips" id="pips"></div></div>
     <div class="side r"><div class="nm"><small>상대</small><span id="n2"></span><img id="f2" alt=""></div><div class="hp"><u id="hb2"></u><i id="h2"></i></div><div class="ug" id="ug2"><i id="u2"></i></div><div class="tm" id="tm2"></div><div class="combo" id="combo2"></div></div>
   </div>
@@ -292,9 +293,22 @@ button:focus-visible{outline:2px solid var(--p1);outline-offset:2px}
 #result .row{justify-content:center;margin:0}
 #result button{flex:1;min-height:52px;border-radius:4px;font-family:var(--disp);font-size:20px;background:var(--p1);color:#15120a}
 #result button.g{background:rgba(242,239,232,.12);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+#result #resStat{position:absolute;flex:none;right:max(18px,env(safe-area-inset-right));bottom:max(34px,7vh);min-height:52px;padding:0 20px;font-size:18px;background:rgba(14,16,20,.82);color:var(--ink);box-shadow:inset 0 0 0 2px var(--p1)}
+@media(max-width:860px){#result{padding-bottom:calc(max(34px,7vh) + 50px)}#result #resStat{bottom:max(12px,env(safe-area-inset-bottom));right:12px;min-height:42px;font-size:16px}}
+#stat{position:fixed;inset:0;z-index:27;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.72)}
+#stat .bx{width:min(560px,100%);max-height:100%;overflow:auto;padding:18px 18px 16px;background:#14161b;border-radius:6px;box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(0,0,0,.6)}
+#stat h3{margin:0;font-family:var(--disp);font-weight:400;font-size:30px;color:var(--p1)}#stat .sub{margin:2px 0 12px;font-size:13px;color:var(--mute)}
+.sr{display:grid;grid-template-columns:22px 34px minmax(0,1fr) auto;grid-template-areas:"rk im nm dm" "rk im br br" "rk im tk tk";column-gap:9px;row-gap:3px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.sr .rk{grid-area:rk;font-family:var(--disp);font-size:18px;color:var(--mute);text-align:center}.sr img{grid-area:im;width:34px;height:34px;border-radius:4px;object-fit:cover;background:#222}
+.sr b{grid-area:nm;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sr b small{font-weight:400;font-size:12px;color:var(--mute);margin-left:6px}
+.sr em{grid-area:dm;font-style:normal;font-family:var(--disp);font-size:20px}.sr .br{grid-area:br;height:8px;background:rgba(255,255,255,.08);overflow:hidden}.sr .br i{display:block;height:100%}
+.sr .tk{grid-area:tk;font-size:12px;color:var(--mute)}
+.sr.me .br i{background:#ffc933}.sr.al .br i{background:#2f8bff}.sr.en .br i{background:#ff3b3b}.sr.me b{color:#ffd666}.sr.al b{color:#8fc0ff}.sr.en b{color:#ff8f8f}
+#stat #statX{display:block;width:100%;min-height:46px;margin-top:10px;border-radius:4px;font-family:var(--disp);font-size:18px;background:rgba(242,239,232,.12);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 #nolib{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);text-align:center;line-height:1.8}
 </style>
-<div id="result" hidden><div class="bx"><h2 id="resT"></h2><p id="resP"></p><div class="row"><button class="g" id="resMenu">캐릭터 선택</button><button id="resAgain">다시 붙기</button></div><p id="resNote" style="margin:12px 0 0;color:var(--mute);font-size:14px"></p></div></div>
+<div id="result" hidden><div class="bx"><h2 id="resT"></h2><p id="resP"></p><div class="row"><button class="g" id="resMenu">캐릭터 선택</button><button id="resAgain">다시 붙기</button></div><p id="resNote" style="margin:12px 0 0;color:var(--mute);font-size:14px"></p></div><button id="resStat">딜 기록</button></div>
+<div id="stat" hidden><div class="bx"><h3>딜 기록</h3><p class="sub">이번 경기에서 넣은 피해</p><div id="statL"></div><button id="statX">닫기</button></div></div>
 <div id="ask" hidden><div class="bx"><h2 id="askT">진짜 시작할까?</h2><p id="askP"></p><div class="row"><button class="g" id="askNo">취소</button><button id="askYes">시작</button></div></div></div>
 <div id="hid" hidden></div>
 <div id="nolib" hidden>3D 화면을 불러오지 못했습니다.<br>인터넷 연결을 확인한 뒤 페이지를 새로 고쳐 주세요.</div>
@@ -328,7 +342,7 @@ window.CHARS = [
     ult: { name: '풀커스텀 조립', desc: '상대를 본체 안에 가둬 조립하고, 오버클럭으로 터뜨린다.' } },
   { id: 'jeongun', name: '이정운', tag: '환영을 부리는 심리전', h: 174, thick: 1.12, hp: 1580, spd: 5.2, pow: 1.0, sp: 1.2, up: 1.15, reach: 1.55, color: 0x8a6bff,
     fit: { kind: 'tee', top: '#1b1d22', trim: '#8a6bff', sleeve: 'short', bottom: '#4b4f58', shoes: '#e8e6e0' },
-    skills: [{ name: '잔상 페이크', desc: '잔상만 남기고 사라져 상대 뒤에서 친다.', cd: 6 }, { name: '분신 돌격', desc: '분신 둘이 양옆에서 달려들어 차례로 친다.', cd: 7 }],
+    skills: [{ name: '잔상 페이크', desc: '자세를 잡았다가 잔상만 남기고 사라져 상대 뒤에서 친다.', cd: 6 }, { name: '분신 돌격', desc: '분신 둘이 양옆에서 달려들어 차례로 친다.', cd: 7 }],
     ult: { name: '환영 난무', desc: '분신 여섯이 에워싸 번갈아 베고, 진짜가 위에서 내리찍는다.' } },
   { id: 'jeonghun', name: '이정훈', tag: '링 밖의 복서', h: 175, thick: 1.08, hp: 1500, spd: 5.6, pow: 1.05, sp: 1.45, up: 1.3, reach: 1.6, color: 0x4aa8ff,
     fit: { kind: 'tank', top: '#f4f4f2', trim: '#1f4fd6', sleeve: 'none', bottom: '#1f4fd6', shorts: true, socks: '#f4f4f2', shoes: '#16181d', gloves: '#c81e1e' },
@@ -695,7 +709,9 @@ window.CHARS = [
     }
   }
   G.music = function (on) { if (!on) { if (musT) { clearInterval(musT); musT = null; } return; } if (!ac || musT) return; musStep = 0; musNext = ac.currentTime + 0.08; musT = setInterval(sched, 30); };
-  G.sfx = function (name) { if (!ac || G.muted || !SND[name]) return; try { SND[name](); } catch (e) { } };
+  /* 내가 컷씬을 보는 동안 뒤에서 계속되는 싸움은 이펙트와 소리를 내지 않는다 */
+  for (const k of Object.keys(FX)) if (typeof FX[k] === 'function' && /^[a-z]/.test(k) && !/^(update|reset|resize|shakeOffset|preWord|dim)$/.test(k)) { const fn = FX[k]; FX[k] = function () { if (G.bgMute) return null; return fn.apply(FX, arguments); }; }
+  G.sfx = function (name) { if (!ac || G.muted || G.bgMute || !SND[name]) return; try { SND[name](); } catch (e) { } };
   G.rnd = rnd;
 })();
 
@@ -1787,12 +1803,14 @@ window.CHARS = [
 
   /* ---------- 이정운: 분신과 페이크 ---------- */
   SK.jeongun = (f, o) => { const col = 0x8a6bff, cl = clones(f, 1)[0];
-    return { dur: 0.68, clip: [[0, 'stance'], [0.08, 'dash'], [0.3, 'cross'], [0.46, 'cross'], [0.68, 'stance']], ev: [
-      [0.08, () => { sfx('whoosh'); smoke(f.pos(1.0), col); cloneShow(cl, f.x, f.z, f.face, [[0, 'dash']]); f.rig.root.visible = false; f.iframe = Math.max(f.iframe, 0.26); }],
-      [0.26, () => { if (G.dist(f, o) < 10) { const b = o.fwd(); f.x = G.clamp(o.x - b[0] * 1.15, -7.6, 7.6); f.z = G.clamp(o.z - b[1] * 1.15, -5.2, 5.6); } const n = f.aim(o); f.face = Math.atan2(n[0], n[1]); f.rig.root.visible = true; smoke(f.pos(1.0), col); sfx('zap'); G.camCut = true; }],
-      [0.33, () => { sfx('swing'); const p = o.pos(1.2); FX.slash(p, 0, f.face, 0.5, col, 2.4, 0.22); FX.slash(p, 0, f.face, -0.6, 0xffffff, 1.8, 0.18); if (G.dist(f, o) < 2.0) G.hit(f, o, 110, { kb: 7, stun: 0.45, col: col, heavy: true }); }],
-      [0.5, () => { smoke(V3(cl.x, 1, cl.z), col); cl.rig.root.visible = false; }]],
-      up(t, dt) { cloneUp(cl, dt); }, end() { f.rig.root.visible = true; cl.rig.root.visible = false; } }; };
+    /* 자세를 잡고 0.8초 뒤에야 사라진다. 뒤에 나타난 다음에도 잠깐 틈이 있어, 보고 돌아서 막거나 피할 수 있다 */
+    return { dur: 1.5, clip: [[0, 'stance'], [0.8, 'dash'], [0.98, 'stance'], [1.12, 'cross'], [1.28, 'cross'], [1.5, 'stance']], ev: [
+      [0.02, () => { sfx('charge'); G.say(f, '잔상…', '#c9b8ff'); FX.ring(f.pos(0), col, 2.2, 0.7, { r0: 3 }); }],
+      [0.8, () => { sfx('whoosh'); smoke(f.pos(1.0), col); cloneShow(cl, f.x, f.z, f.face, [[0, 'dash']]); f.rig.root.visible = false; f.iframe = Math.max(f.iframe, 0.2); }],
+      [0.96, () => { if (G.dist(f, o) < 10) { const b = o.fwd(); f.x = G.clamp(o.x - b[0] * 1.15, -7.6, 7.6); f.z = G.clamp(o.z - b[1] * 1.15, -5.2, 5.6); } const n = f.aim(o); f.face = Math.atan2(n[0], n[1]); f.rig.root.visible = true; smoke(f.pos(1.0), col); sfx('zap'); G.camCut = true; }],
+      [1.16, () => { sfx('swing'); if (!f.puppet) { const n = f.aim(o); f.face = Math.atan2(n[0], n[1]); } const p = o.pos(1.2); FX.slash(p, 0, f.face, 0.5, col, 2.4, 0.22); FX.slash(p, 0, f.face, -0.6, 0xffffff, 1.8, 0.18); if (G.dist(f, o) < 2.0) G.hit(f, o, 110, { kb: 7, stun: 0.45, col: col, heavy: true }); }],
+      [1.3, () => { smoke(V3(cl.x, 1, cl.z), col); cl.rig.root.visible = false; }]],
+      up(t, dt) { cloneUp(cl, dt); if (t < 0.8 && Math.random() < 0.5) FX.emit('A', f.x + rnd(-0.4, 0.4), f.y + rnd(0.1, 1.5), f.z + rnd(-0.4, 0.4), 0, rnd(0.6, 1.6), 0, col, 0.14, 0.02, 0.4, 0, 0.5); }, end() { f.rig.root.visible = true; cl.rig.root.visible = false; } }; };
   SK2.jeongun = (f, o) => { const col = 0x8a6bff, cs = clones(f, 3), a = [cs[1], cs[2]], st = [], hitD = [false, false];
     return { dur: 0.95, clip: [[0, 'stance'], [0.12, 'point'], [0.7, 'point'], [0.95, 'stance']], ev: [[0.1, () => { sfx('zap'); const n = f.aim(o), sd = [n[1], -n[0]]; a.forEach((c, i) => { const s = i ? -1 : 1, x = f.x + sd[0] * 1.3 * s, z = f.z + sd[1] * 1.3 * s; cloneShow(c, x, z, f.face, [[0, 'dash']]); st[i] = { x: x, z: z, t0: 0.18 + i * 0.16 }; smoke(V3(x, 1, z), col); }); }]],
       up(t, dt) { a.forEach((c, i) => { const s = st[i]; if (!s || !c.rig.root.visible) return; const k = seg(t, s.t0, s.t0 + 0.3);
@@ -1924,6 +1942,8 @@ window.CHARS = [
         else X.cam(X.pt(-D - 1.2, 2.6, 2.0), X.pt(-0.6, 0, 1.0), 6);
       }, end() { board.visible = false; book.visible = false; } }; };
 
+  /* 컷씬을 아무도 보지 않을 때(컴퓨터끼리) 쓰는 결과표: [궁극기, 스킬 컷씬 1, 스킬 컷씬 2]. 적지 않은 궁극기는 피해 320 */
+  G.CUTINFO = { jiwoo: [{ dmg: 405 }, { dmg: 55, after: 'hit', fin: (C, V) => G.seal(V, 5) }, { dmg: 125 }] };
   /* 스킬 컷씬: 스킬이 제대로 맞았을 때만 나오는 짧은 장면. 형식은 궁극기와 같다 */
   G.SCUTS = { jiwoo: [
     (C, V, X) => { const pp = prop('quiz'), m = mulOf(C); let stuck = false, fall = 0;
@@ -2107,7 +2127,7 @@ window.CHARS = [
   }
 
   /* ---------- 공용 ---------- */
-  function dispatch(b) { if (b[0] === 'hit') G.netHit(b.slice(1)); else if (b[0] === 'ult') G.netUlt(b.slice(1)); else if (b[0] === 'gim' && G.netGim) G.netGim(b.slice(1)); }
+  function dispatch(b) { if (b[0] === 'hit') G.netHit(b.slice(1)); else if (b[0] === 'ult') G.netUlt(b.slice(1)); else if (b[0] === 'gim' && G.netGim) G.netGim(b.slice(1)); else if (b[0] === 'cend' && G.netCend) G.netCend(b.slice(1)); }
   function pushEv(origin, body) { N.evs.push({ q: ++N.seq, o: origin, b: body, t: now() }); }
   N.ev = function (type, args) { pushEv(N.role === 'h' ? N.me : '', [type].concat(args || [])); publish(); };
   N.leave = function () { out(''); };
@@ -2152,10 +2172,10 @@ window.CHARS = [
   /* ---------- 선수 ---------- */
   function Fighter(def, idx, slot, team) {
     this.def = def; this.idx = idx; this.slot = slot; this.team = team; this.local = true; this.own = ''; this.rig = G.makeRig(def, idx); G.dyn.add(this.rig.root);
-    this.pose = new Float32Array(26); this.tgt_ = new Float32Array(26); this.pose.set(G.POSES.stance); this.ult = 0; this.trail = new FX.Trail(def.color); this.cmd = { mx: 0, mz: 0 }; this.tgt = null; this.reset(0, 0, 0);
+    this.pose = new Float32Array(26); this.tgt_ = new Float32Array(26); this.pose.set(G.POSES.stance); this.ult = 0; this.trail = new FX.Trail(def.color); this.cmd = { mx: 0, mz: 0 }; this.tgt = null; this.tk = []; this.reset(0, 0, 0);
   }
   const F = Fighter.prototype;
-  F.reset = function (x, z, face) { this.x = x; this.z = z; this.y = 0; this.face = face; this.hp = this.def.hp; this.cds = [0, 0]; this.flashT = 0; this.joltEnd = 0; this.sta = 100; this.staT = 0; this.zapT = 0; this.haste = 0; this.slipT = 0; this.trT = 0; this.st = 'free'; this.stT = 0; this.combo = 0; this.iframe = 0; this.slow = 0; this.kbx = this.kbz = 0; this.vy = 0; this.ph = 0; this.mv = 0; this.spin = 0; this.tilt = 0; this.armor = 0; this.dodgeCd = 0; this.script = null; this.queue = false; this.hitDone = false; this.stun = 0; this.landed = true; this.walk = false;
+  F.reset = function (x, z, face) { this.x = x; this.z = z; this.y = 0; this.face = face; this.hp = this.def.hp; this.cds = [0, 0]; this.flashT = 0; this.joltEnd = 0; this.duel = null; this.sta = 100; this.staT = 0; this.zapT = 0; this.haste = 0; this.slipT = 0; this.trT = 0; this.st = 'free'; this.stT = 0; this.combo = 0; this.iframe = 0; this.slow = 0; this.kbx = this.kbz = 0; this.vy = 0; this.ph = 0; this.mv = 0; this.spin = 0; this.tilt = 0; this.armor = 0; this.dodgeCd = 0; this.script = null; this.queue = false; this.hitDone = false; this.stun = 0; this.landed = true; this.walk = false;
     this.gd = GMAX; this.gdT = 0; this.gShow = 0; this.gbrk = false; this.buff = 1; this.buffT = 0; this.bf = 0; this.tgtLock = 0; this.pred = 0; this.seal = 0; this.sl = 0; this.play('idle'); };
   F.play = function (c, sp) { this.clip = typeof c === 'string' ? (G.CLIPS[c] || [[0, c]]) : c; this.clipT = 0; this.clipSp = sp || 1; this.walk = false; };
   F.pos = function (h) { return new V3(this.x, this.y + (h || 0), this.z); };
@@ -2185,12 +2205,17 @@ window.CHARS = [
   const ATK = [{ clip: 'atk1', a0: 0.06, a1: 0.15, chain: 0.19, dur: 0.3, dmg: 34, lunge: 4, kb: 2.2, stun: 0.26 }, { clip: 'atk2', a0: 0.08, a1: 0.19, chain: 0.23, dur: 0.36, dmg: 38, lunge: 4, kb: 2.8, stun: 0.28 }, { clip: 'atk3', a0: 0.17, a1: 0.3, chain: 9, dur: 0.55, dmg: 62, lunge: 4.5, kb: 8, down: true }];
   function startAtk(f, i) { f.combo = i; setSt(f, 'atk'); f.an = 'a' + i; f.play(ATK[i].clip); f.hitDone = false; f.queue = false; f.atkSeq = (f.atkSeq || 0) + 1; f.trLimb = ['l', 'r', 'fr'][i]; f.trT = ATK[i].a1 + 0.05; sfx('swing'); }
   function startSkill(f, o, i) { i = i ? 1 : 0; if (!f.puppet) { const n0 = f.aim(o); f.face = Math.atan2(n0[0], n0[1]); } const sc = G.SKILLS[f.def.id][i](f, o); sc.ev = (sc.ev || []).slice().sort((a, b) => a[0] - b[0]); f.script = sc; f.scI = 0; setSt(f, 'skill'); f.an = i ? 's2' : 's1'; if (sc.clip) f.play(sc.clip); f.cds[i] = f.def.skills[i].cd; f.atkSeq = (f.atkSeq || 0) + 1; }
-  /* 스테미나: 회피 대쉬 한 번에 3분의 1. 세 번 연달아 쓰면 바닥나고, 잠깐 쉬어야 다시 찬다 */
-  const STA_COST = 100 / 3, canDash = (f, c) => { if (f.dodgeCd > 0) return false; if (f.sta >= STA_COST - 0.5) return true; if (f === M.p && !f.ai && now - (f.staMsg || -9) > 0.7) { f.staMsg = now; G.say(f, '스테미나 부족!', '#9dffb0'); sfx('blip'); const e = $('#sg1'); e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); } c.used = 'dodge'; return false; };
+  /* 스테미나: 평타·대쉬·스킬을 쓸 때마다 줄고, 잠깐 쉬면 다시 찬다. 모자라면 그 행동이 나가지 않는다 */
+  const STA = { atk: 6, dash: 25, skill: 18 }, STA_WAIT = 0.6, STA_REGEN = 30;
+  function useSta(f, c, cost, key) {
+    if (f.sta >= cost - 0.01) { f.sta = Math.max(0, f.sta - cost); f.staT = STA_WAIT; return true; }
+    if (f === M.p && !f.ai && now - (f.staMsg || -9) > 0.8) { f.staMsg = now; G.say(f, '스테미나 부족!', '#9dffb0'); sfx('blip'); const e = $('#sg1'); e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); }
+    if (c && key) c.used = key; return false;
+  }
   function startDodge(f, n, mx, mz) {
     let dx = n[0] * mz - n[1] * mx, dz = n[1] * mz + n[0] * mx; const l = Math.hypot(dx, dz);
     if (l < 0.2) { dx = -n[0]; dz = -n[1]; } else { dx /= l; dz /= l; }
-    f.dx = dx; f.dz = dz; setSt(f, 'dodge'); f.play('dodge'); f.iframe = 0.3; f.dodgeCd = 0.75; f.sta = Math.max(0, f.sta - STA_COST); f.staT = 1.1; sfx('whoosh');
+    f.dx = dx; f.dz = dz; setSt(f, 'dodge'); f.play('dodge'); f.iframe = 0.3; f.dodgeCd = 0.75; sfx('whoosh');
     FX.burst(f.pos(0.15), { n: 8, col: [0x8a8378, 0x6a655c], sp: 2, up: 0.8, life: 0.6, size: 0.4, size1: 0.9, sys: 'N', a: 0.4, drag: 2.5, flat: 0.3 });
   }
   function startGuard(f) { setSt(f, 'guard'); f.play('guard'); f.gShow = 0.9; const n = f.fwd(), p = f.pos(f.rig.chestY); p.x += n[0] * 0.5; p.z += n[1] * 0.5; FX.ring(p, 0x9fe8ff, 1.1, 0.25, { dir: [n[0], 0, n[1]], r0: 0.3, a: 0.7 }); }
@@ -2207,12 +2232,12 @@ window.CHARS = [
   let fovKick = 0;
   function scr(pos) { const v = tv4.copy(pos).project(camera); return v.z > 1 ? null : [(v.x * 0.5 + 0.5) * innerWidth, (-v.y * 0.5 + 0.5) * innerHeight]; }
   function num(pos, text, heavy, col) {
-    const s = scr(pos); if (!s) return;
+    if (G.bgMute) return; const s = scr(pos); if (!s) return;
     const e = document.createElement('div'); e.className = 'num' + (heavy ? ' big' : ''); e.textContent = text; if (col) e.style.color = col;
     e.style.left = (s[0] + (Math.random() * 90 - 45)) + 'px'; e.style.top = (s[1] - 10 - Math.random() * 46) + 'px'; $('#pops').appendChild(e); setTimeout(() => e.remove(), 750);
   }
   G.say = function (f, text, col) {
-    const s = scr(f.pos(f.rig.headY + 0.5)); if (!s) return;
+    if (G.bgMute) return; const s = scr(f.pos(f.rig.headY + 0.5)); if (!s) return;
     if (f.sayEl) f.sayEl.remove(); const e = f.sayEl = document.createElement('div'); e.className = 'say'; e.textContent = text; if (col) e.style.color = col;
     e.style.left = clamp(s[0], Math.min(150, innerWidth / 2), Math.max(innerWidth - 150, innerWidth / 2)) + 'px'; e.style.top = Math.max(60, s[1]) + 'px'; $('#pops').appendChild(e); setTimeout(() => e.remove(), 1300);
   };
@@ -2257,7 +2282,7 @@ window.CHARS = [
   /* 맞는 쪽 처리: 막기, 체력, 넉백, 쓰러짐. 막았으면 true */
   function takeHit(vic, att, dmg, o, n) {
     if (canBlock(vic, o, n)) { blockHit(vic, att, dmg, o, n); return true; }
-    vic.hp = Math.max(0, vic.hp - dmg); vic.ult = Math.min(100, vic.ult + dmg * 0.038); hitFx(vic, o, dmg, att, n); comboAdd(att, vic);
+    stat(att, vic, dmg); vic.hp = Math.max(0, vic.hp - dmg); vic.ult = Math.min(100, vic.ult + dmg * 0.038); hitFx(vic, o, dmg, att, n); comboAdd(att, vic);
     const kb = o.kb || 0; if (o.slow) vic.slow = o.slow;
     if (vic.hp <= 0) { endScript(vic); const k = Math.max(Math.abs(kb), 7); vic.kbx = n[0] * k; vic.kbz = n[1] * k; setSt(vic, 'ko'); vic.vy = 6.5; vic.y = Math.max(vic.y, 0.02); vic.landed = false; vic.tilt = 0; vic.play('down'); fighterDown(att, vic); return false; }
     if (vic.st === 'skill' && vic.armor > 0 && !o.down) return false;
@@ -2286,11 +2311,10 @@ window.CHARS = [
   };
   /* 다른 화면에서 판정한 타격이 도착했다. 맞는 캐릭터를 내가 움직이면 받아들이고, 아니면 이펙트만 보여 준다 */
   G.netHit = function (a) {
-    if (!M || !M.net || G.mode !== 'fight') return; const att = M.fs[a[0]], vic = M.fs[a[1]]; if (!att || !vic || att.local || att.team === vic.team) return;
+    if (!M || !M.net || (G.mode !== 'fight' && !(G.mode === 'cine' && isTeam()))) return; const att = M.fs[a[0]], vic = M.fs[a[1]]; if (!att || !vic || att.local || att.team === vic.team) return;
     const o = { kb: +a[3] || 0, down: !!a[4], launch: +a[5] || 0, stun: +a[6] || 0.25, col: a[7], heavy: !!a[8], slow: +a[11] || 0, force: !!a[12], ub: !!a[13], basic: !!a[14] }, n = [+a[9] || 0, +a[10] || 0], dmg = Math.max(0, Math.min(999, +a[2] || 0));
     if (!o.force && !G.canHit(vic)) return;
-    if (vic.local) takeHit(vic, att, dmg, o, n);
-    else if (canBlock(vic, o, n)) guardFx(vic, n, o.heavy); else hitFx(vic, o, 0, att, n);
+    quiet(() => { if (vic.local) takeHit(vic, att, dmg, o, n); else if (canBlock(vic, o, n)) guardFx(vic, n, o.heavy); else hitFx(vic, o, 0, att, n); });
   };
   /* 남이 움직이는 캐릭터(꼭두각시): 받은 상태를 부드럽게 따라가고, 동작만 재생한다 */
   function puppetAct(f, o, an) {
@@ -2308,7 +2332,7 @@ window.CHARS = [
   }
   function guardBreakFx(f) { const p = f.pos(f.rig.chestY); FX.burst(p, { n: 40, col: [0x9fe8ff, 0xffffff, 0x39c5d9], sp: 9, up: 1.5, life: 0.6, size: 0.2, sys: 'Q', grav: 9 }); FX.blast(p, 0x9fe8ff, 1.8, 0.3, 0.8); sfx('gbreak'); G.say(f, '가드 브레이크!', '#ff8a7a'); f.gShow = 1.6; }
   function puppetStep(f, o, dt) {
-    f.stT += dt; f.armor = Math.max(0, f.armor - dt); f.iframe = 0; f.walk = false; const N = f.net;
+    f.stT += dt; f.armor = Math.max(0, f.armor - dt); f.iframe = 0; f.walk = false; const N = f.duel ? null : f.net;
     if (N && N.st !== 'cine') {
       const k = 1 - Math.exp(-dt * 14); f.x += (N.x - f.x) * k; f.z += (N.z - f.z) * k; f.y += (N.y - f.y) * Math.min(1, dt * 22); f.face = turn(f.face, N.face, dt * 14); f.tilt += (N.tilt - f.tilt) * k;
       f.hp = N.hp; f.ult = N.ult; f.slow = N.slow ? 1 : 0; f.mv += (N.mv - f.mv) * Math.min(1, dt * 10); f.bf = N.bf; f.gd = N.gd; f.sl = N.sl;
@@ -2319,7 +2343,7 @@ window.CHARS = [
     if (f.st === 'free') { f.walk = true; f.ph += f.mv * f.def.spd * dt * 2.2; }
   }
   function step(f, o, dt, c) {
-    f.cds[0] = Math.max(0, f.cds[0] - dt); f.cds[1] = Math.max(0, f.cds[1] - dt); f.iframe = Math.max(0, f.iframe - dt); f.slow = Math.max(0, f.slow - dt); f.armor = Math.max(0, f.armor - dt); f.dodgeCd = Math.max(0, f.dodgeCd - dt); if (f.staT > 0) f.staT -= dt; else if (f.sta < 100) f.sta = Math.min(100, f.sta + 30 * dt); f.stT += dt;
+    f.cds[0] = Math.max(0, f.cds[0] - dt); f.cds[1] = Math.max(0, f.cds[1] - dt); f.iframe = Math.max(0, f.iframe - dt); f.slow = Math.max(0, f.slow - dt); f.armor = Math.max(0, f.armor - dt); f.dodgeCd = Math.max(0, f.dodgeCd - dt); if (f.staT > 0) f.staT -= dt; else if (f.sta < 100) f.sta = Math.min(100, f.sta + STA_REGEN * dt); f.stT += dt;
     if (f.buffT > 0) { f.buffT -= dt; if (f.buffT <= 0) { f.buffT = 0; f.buff = 1; f.bf = 0; } }
     if (f.st !== 'guard' && f.st !== 'stun') { f.gdT -= dt; if (f.gdT <= 0 && f.gd < GMAX) f.gd = Math.min(GMAX, f.gd + 24 * dt); }
     if (f.seal > 0) { f.seal = Math.max(0, f.seal - dt); f.sl = f.seal > 0 ? 1 : 0; if (c.s1 || c.s2) { if (f === M.p && now - (f.sealMsg || -9) > 0.9) { f.sealMsg = now; G.say(f, '스킬 봉인 중!', '#ff8a7a'); sfx('blip'); } c.s1 = c.s2 = false; } }
@@ -2336,17 +2360,17 @@ window.CHARS = [
         if (l > 0.6) { const sn = Math.floor(f.ph / Math.PI); if (sn !== f.stepN) { f.stepN = sn; FX.burst(f.pos(0.06), { n: 3, col: [0x8a8378, 0x6a655c], sp: 1.1, up: 0.5, life: 0.5, size: 0.28, size1: 0.6, sys: 'N', a: 0.3, drag: 3, flat: 0.3 }); } }
         if (f.y > 0) f.y = Math.max(0, f.y - 14 * dt);
         if (f.slow > 0 && Math.random() < 0.3) FX.burst(f.pos(0.2), { n: 1, col: [0xe23b3b, 0x2c6fe0, 0xf2c230], sp: 0.6, life: 0.5, size: 0.14, sys: 'N', grav: 5 });
-        if (c.ult && f.ult >= 100 && alive(o)) { c.used = 'ult'; G.startUlt(f, o); return; }
-        if (c.s1 && f.cds[0] <= 0) { c.used = 's1'; startSkill(f, o, 0); break; }
-        if (c.s2 && f.cds[1] <= 0) { c.used = 's2'; startSkill(f, o, 1); break; }
-        if (c.dodge && canDash(f, c)) { c.used = 'dodge'; startDodge(f, n, mx, mz); break; }
+        if (c.ult && f.ult >= 100 && alive(o) && !o.duel) { c.used = 'ult'; G.startUlt(f, o); return; }
+        if (c.s1 && f.cds[0] <= 0 && useSta(f, c, STA.skill, 's1')) { c.used = 's1'; startSkill(f, o, 0); break; }
+        if (c.s2 && f.cds[1] <= 0 && useSta(f, c, STA.skill, 's2')) { c.used = 's2'; startSkill(f, o, 1); break; }
+        if (c.dodge && f.dodgeCd <= 0 && useSta(f, c, STA.dash, 'dodge')) { c.used = 'dodge'; startDodge(f, n, mx, mz); break; }
         if (c.guard && f.gd > 0) { startGuard(f); break; }
-        if (c.atk) { c.used = 'atk'; startAtk(f, 0); }
+        if (c.atk && useSta(f, c, STA.atk, 'atk')) { c.used = 'atk'; startAtk(f, 0); }
         break;
       }
       case 'guard': {
         f.face = turn(f.face, faceTo, dt * 12); f.gShow = 0.9; if (f.y > 0) f.y = Math.max(0, f.y - 14 * dt);
-        if (c.dodge && canDash(f, c)) { c.used = 'dodge'; let mx = c.mx, mz = c.mz; const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; } startDodge(f, n, mx, mz); break; }
+        if (c.dodge && f.dodgeCd <= 0 && useSta(f, c, STA.dash, 'dodge')) { c.used = 'dodge'; let mx = c.mx, mz = c.mz; const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; } startDodge(f, n, mx, mz); break; }
         if (!c.guard && f.stT >= 0.14) setFree(f);
         break;
       }
@@ -2356,8 +2380,8 @@ window.CHARS = [
         if (t < A.a1 && d > f.def.reach * 0.7) { f.x += n[0] * A.lunge * dt; f.z += n[1] * A.lunge * dt; }
         if (!f.hitDone && t >= A.a0 && t <= A.a1) { const fw = f.fwd(); if (d < f.def.reach + 0.3 && fw[0] * n[0] + fw[1] * n[1] > 0.3) { f.hitDone = true; G.hit(f, o, A.dmg, { kb: A.kb, stun: A.stun, down: A.down, launch: 5.5, heavy: !!A.down, basic: true }); if (G.mode !== 'fight') return; } }
         if (c.atk) { f.queue = true; c.used = 'atk'; }
-        if (t >= A.a1) { if (c.ult && f.ult >= 100 && alive(o)) { c.used = 'ult'; G.startUlt(f, o); return; } if (c.s1 && f.cds[0] <= 0) { c.used = 's1'; startSkill(f, o, 0); break; } if (c.s2 && f.cds[1] <= 0) { c.used = 's2'; startSkill(f, o, 1); break; } }
-        if (t >= A.chain && f.queue && f.combo < 2) { startAtk(f, f.combo + 1); break; }
+        if (t >= A.a1) { if (c.ult && f.ult >= 100 && alive(o) && !o.duel) { c.used = 'ult'; G.startUlt(f, o); return; } if (c.s1 && f.cds[0] <= 0 && useSta(f, c, STA.skill, 's1')) { c.used = 's1'; startSkill(f, o, 0); break; } if (c.s2 && f.cds[1] <= 0 && useSta(f, c, STA.skill, 's2')) { c.used = 's2'; startSkill(f, o, 1); break; } }
+        if (t >= A.chain && f.queue && f.combo < 2) { if (useSta(f, null, STA.atk)) { startAtk(f, f.combo + 1); break; } f.queue = false; }
         if (t >= A.dur) setFree(f);
         break;
       }
@@ -2371,7 +2395,7 @@ window.CHARS = [
         break;
       }
       case 'hit': if (f.y > 0) f.y = Math.max(0, f.y - 14 * dt);
-        if (c.s1 && f.def.skills[0].rev && f.cds[0] <= 0 && f.y <= 0.05 && alive(o)) { c.used = 's1'; f.kbx = f.kbz = 0; startSkill(f, o, 0); G.say(f, '되치기!', '#ffffff'); break; }   // 맞는 도중에도 나가는 스킬
+        if (c.s1 && f.def.skills[0].rev && f.cds[0] <= 0 && f.y <= 0.05 && alive(o) && useSta(f, c, STA.skill, 's1')) { c.used = 's1'; f.kbx = f.kbz = 0; startSkill(f, o, 0); G.say(f, '되치기!', '#ffffff'); break; }   // 맞는 도중에도 나가는 스킬
         if (f.stT >= f.stun) setFree(f); break;
       case 'down': case 'ko': {
         f.vy -= 24 * dt; f.y += f.vy * dt;
@@ -2398,15 +2422,15 @@ window.CHARS = [
   function foes(f) { return M.fs.filter(e => e.team !== f.team); }
   function retarget(f) {
     f.tgtLock = Math.max(0, (f.tgtLock || 0) - 0.016);
-    let best = null, bd = 1e9; for (const e of M.fs) { if (e.team === f.team || !alive(e)) continue; const d = G.dist(f, e); if (d < bd) { bd = d; best = e; } }
+    let best = null, bd = 1e9; for (const e of M.fs) { if (e.team === f.team || !alive(e) || e.duel) continue; const d = G.dist(f, e); if (d < bd) { bd = d; best = e; } }
     const cur = f.tgt;
     if (!best) { if (!cur || cur.team === f.team) f.tgt = foes(f)[0]; return; }
-    if (!cur || cur.team === f.team || !alive(cur)) { f.tgt = best; return; }
+    if (!cur || cur.team === f.team || !alive(cur) || cur.duel) { f.tgt = best; return; }
     if (f.puppet || f.tgtLock > 0) return;
     if (best !== cur && f.st === 'free' && bd < G.dist(f, cur) * 0.6) f.tgt = best;
   }
   function switchTgt() {
-    const p = M.p, es = foes(p).filter(alive); if (es.length < 2) return; const i = es.indexOf(p.tgt); p.tgt = es[(i + 1) % es.length]; p.tgtLock = 3; sfx('blip');
+    const p = M.p, es = foes(p).filter(e => alive(e) && !e.duel); if (es.length < 2) return; const i = es.indexOf(p.tgt); p.tgt = es[(i + 1) % es.length]; p.tgtLock = 3; sfx('blip');
   }
 
   /* ---------- 날아가는 것 ---------- */
@@ -2438,19 +2462,67 @@ window.CHARS = [
   const INTRO = 1.25;
   G.pixelate = function (on) { G.canvas.classList.toggle('px', on); renderer.setPixelRatio(on ? Math.max(0.12, 150 / innerHeight) : curPR); renderer.setSize(innerWidth, innerHeight, false); };
   G.dimLights = function (k) { const L = G.lights; L.hemi.intensity = L.h0 * k; L.sun.intensity = L.s0 * k; L.lamp.intensity = (L.l0 == null ? 0.9 : L.l0) * k; };
+  /* 컷씬은 때리는 사람과 맞는 사람 화면에만 나온다. 다른 화면에서는 두 사람이 빛기둥 안에 멈춰 있고(무적, 타깃 불가) 나머지는 계속 싸운다.
+     duels: 지금 진행 중인 컷씬 맞대결. 내가 낀 것은 cine(전체 화면), 아닌 것은 bg(자리만 지킴). */
+  let duels = [];
+  const cutInfo = (C, k) => { const t = (G.CUTINFO[C.def.id] || [])[k] || {}; return { dmg: (t.dmg || 320) * (k ? C.def.sp || 1 : C.def.up || 1), after: t.after || 'down', fin: t.fin || null }; };
+  /* 내가 컷씬을 보는 중이면 바깥 싸움의 이펙트·소리·화면 멈춤이 끼어들지 않게 한다 */
+  function quiet(fn) { const m = G.bgMute, on = G.mode === 'cine', fr = G.freeze, ts = G.timeScale, fk = fovKick; G.bgMute = m || on; try { fn(); } finally { G.bgMute = m; if (on) { G.freeze = fr; G.timeScale = ts; fovKick = fk; } } }
+  function holdPair(C, V) { for (const f of [C, V]) { f.st = 'cine'; f.kbx = f.kbz = 0; f.y = 0; f.tilt = 0; f.spin = 0; f.walk = false; f.slow = 0; f.gbrk = false; } const d = C.aim(V); C.face = Math.atan2(d[0], d[1]); V.face = C.face + Math.PI; return d; }
+  function dropDuel(d) { const i = duels.indexOf(d); if (i >= 0) duels.splice(i, 1); if (d.C.duel === d) d.C.duel = null; if (d.V.duel === d) d.V.duel = null; }
+  function freePup(f) { if (f.hp > 0) { f.st = 'free'; f.play('idle'); } f.acSeen = undefined; }
+  function settleV(C, V, after) {
+    if (V.hp <= 0) { if (V.local) setSt(V, 'ko'); else V.st = 'ko'; V.play('down'); V.clipT = 1; V.vy = 0; fighterDown(C, V); }
+    else if (after === 'hit') { if (V.local) { setSt(V, 'hit'); V.stun = 0.45; } else { V.st = 'hit'; V.stT = 0; V.pred = 0.45; } V.play('hit'); }
+    else { if (V.local) { setSt(V, 'down'); V.stT = 0.55; } else V.st = 'down'; V.vy = 0; V.landed = true; V.play('down'); V.clipT = 1; }
+  }
+  function bgDuel(C, V, k) {
+    endScript(C); endScript(V); holdPair(C, V); C.play('charge'); V.play('idle');
+    const d = { C: C, V: V, k: k, t: 0, t0: now, bg: true, auto: C.local && V.local, T: k ? 1.1 : 2.4, fxT: 0 }; C.duel = V.duel = d; duels.push(d);
+    quiet(() => { FX.pillar(C.pos(0), C.def.color, 1.1, 5, 0.6); FX.ring(C.pos(0), C.def.color, 4, 0.5); sfx(k ? 'whoosh' : 'charge'); G.say(C, (k ? C.def.skills[k - 1].name : C.def.ult.name) + '!', '#' + new THREE.Color(C.def.color).getHexString()); });
+  }
+  function stepDuels(dt) {
+    for (const d of duels.slice()) { if (!d.bg) continue; d.t += dt; const C = d.C, V = d.V;
+      d.fxT -= dt; if (d.fxT <= 0) { d.fxT = 0.22; FX.ring(new V3((C.x + V.x) / 2, 0, (C.z + V.z) / 2), C.def.color, 2.6, 0.45, { r0: 1.2 }); G.auraFx(C, C.def.color, 3); FX.pillar(V.pos(0), 0xffffff, 0.45, 3.2, 0.3); }
+      if (d.auto ? d.t >= d.T : d.t > 16) { const inf = cutInfo(C, d.k); finishDuel(d, d.auto ? inf.dmg : 0, d.auto ? inf.after : 'hit', true); } }
+  }
+  /* bg 맞대결이 끝났다: 피해와 상태는 맞은 캐릭터를 움직이는 화면이 정한다 */
+  function finishDuel(d, dmg, after, send) {
+    const C = d.C, V = d.V; dropDuel(d); dmg = clamp(Math.round(+dmg || 0), 0, 1500);
+    for (const f of [C, V]) { f.y = 0; f.spin = 0; f.tilt = 0; f.kbx = f.kbz = 0; }
+    if (send && M.net) G.net.ev('cend', [C.slot, V.slot, d.k, dmg, after === 'hit' ? 1 : 0]);
+    if (C.local) { if (C.hp > 0) { setFree(C); C.iframe = 0.4; } } else freePup(C);
+    quiet(() => { const p = V.pos(V.rig.chestY); FX.blast(p, C.def.color, 2.2, 0.35, 0.9); FX.ring(V.pos(0), 0xffffff, 4, 0.45); FX.burst(p, { n: 26, col: [C.def.color, 0xffffff], sp: 9, life: 0.4, size: 0.22, drag: 3 }); if (dmg) { sfx('heavy'); num(V.pos(V.rig.headY + 0.15), dmg, true, V === M.p ? '#ff8a7a' : '#ffe9a0'); } });
+    if (!V.local) { freePup(V); return; }
+    if (dmg) { const inf = cutInfo(C, d.k); if (inf.fin) inf.fin(C, V); stat(C, V, dmg); V.hp = Math.max(0, V.hp - dmg); }
+    settleV(C, V, dmg ? after : 'hit');
+  }
+  function cancelDuel(d) {
+    if (d === cine) { cine = null; if (d.sc && d.sc.end) d.sc.end(); dropDuel(d); cineOff(d.C, d.V); } else dropDuel(d);
+    if (!d.k) d.C.ult = 100;
+    for (const f of [d.C, d.V]) { if (f.local) { if (f.hp > 0) setFree(f); } else freePup(f); }
+  }
+  G.netCend = function (a) {
+    if (!M || !M.net) return; const d = duels.find(x => x.C.slot === (a[0] | 0) && x.V.slot === (a[1] | 0)); if (!d || !d.bg) return;
+    finishDuel(d, a[3], a[4] ? 'hit' : 'down', false);
+  };
+  /* 딜 기록: 맞은 쪽 화면이 누구에게 얼마나 맞았는지 적고, 상태와 함께 다른 화면에 전한다 */
+  function stat(att, vic, dmg) { if (!att || !(att.slot >= 0) || !vic.tk) return; dmg = Math.max(0, Math.min(vic.hp, Math.round(dmg))); vic.tk[att.slot] = (vic.tk[att.slot] || 0) + dmg; }
   G.startUlt = function (C, V, fromNet, k) {
-    k = k | 0; if (M.net && C.local && !fromNet) G.net.ev('ult', [C.slot, V.slot, k]);
-    const intro = k ? 0.3 : INTRO; if (!k) C.ult = 0; endScript(C); endScript(V); clearProjs(); G.mode = 'cine'; G.freeze = 0; G.timeScale = 1;
-    for (const f of [C, V]) { f.st = 'cine'; f.kbx = f.kbz = 0; f.y = 0; f.tilt = 0; f.spin = 0; f.walk = false; f.slow = 0; f.gbrk = false; }
-    const d = C.aim(V); C.face = Math.atan2(d[0], d[1]); V.face = C.face + Math.PI; C.play('charge'); V.play('idle');
+    k = k | 0; if (C.duel || V.duel) return;
+    if (M.net && C.local && !fromNet) G.net.ev('ult', [C.slot, V.slot, k]);
+    if (!k) C.ult = 0;
+    if (M.p !== C && M.p !== V) { bgDuel(C, V, k); return; }
+    const intro = k ? 0.3 : INTRO, rec = { dmg: 0 }; endScript(C); endScript(V); if (!isTeam()) clearProjs(); G.mode = 'cine'; G.freeze = 0; G.timeScale = 1;
+    const d = holdPair(C, V); C.play('charge'); V.play('idle');
     const O = { x: V.x, z: V.z }, s = [d[1], -d[0]];
     const X = { O: O, d: d, s: s, D: G.dist(C, V),
       pt: (a, b, h) => [O.x + d[0] * a + s[0] * b, h, O.z + d[1] * a + s[1] * b],
       cp: (f, a, b, h) => [f.x + d[0] * a + s[0] * b, h, f.z + d[1] * a + s[1] * b],
       put: (f, a, b) => { f.x = O.x + d[0] * a + s[0] * b; f.z = O.z + d[1] * a + s[1] * b; },
       cam: (p, l, rate) => { wantPos.set(p[0], Math.max(0.25, p[1]), p[2]); wantLook.set(l[0], l[1], l[2]); camRate = rate || 8; },
-      hit: (dmg, o) => { o = o || {}; if (!k) dmg *= C.def.up || 1; V.hp = Math.max(0, V.hp - Math.round(dmg)); const col = o.col || 0xffffff, p = V.pos(V.rig.chestY); V.flashT = o.heavy ? 0.12 : 0.06; num(V.pos(V.rig.headY + 0.15), Math.round(dmg), o.heavy, M && V === M.p ? '#ff8a7a' : '#ffe9a0'); comboAdd(C, V); FX.burst(p, { n: o.heavy ? 30 : 10, col: [col, 0xffffff], sp: o.heavy ? 10 : 6, life: 0.4, size: o.heavy ? 0.24 : 0.16, drag: 3 }); FX.blast(p, col, o.heavy ? 1.6 : 0.7, 0.22, 0.8); FX.shake(o.heavy ? 0.6 : 0.18); G.freeze = Math.max(G.freeze, o.heavy ? 0.07 : 0.02); sfx(o.heavy ? 'heavy' : 'hit'); } };
-    cine = { C: C, V: V, X: X, t: -intro, intro: intro, k: k, sc: null, i: 0 };
+      hit: (dmg, o) => { o = o || {}; if (!k) dmg *= C.def.up || 1; rec.dmg += Math.round(dmg); if (V.local) stat(C, V, dmg); V.hp = Math.max(0, V.hp - Math.round(dmg)); const col = o.col || 0xffffff, p = V.pos(V.rig.chestY); V.flashT = o.heavy ? 0.12 : 0.06; num(V.pos(V.rig.headY + 0.15), Math.round(dmg), o.heavy, M && V === M.p ? '#ff8a7a' : '#ffe9a0'); comboAdd(C, V); FX.burst(p, { n: o.heavy ? 30 : 10, col: [col, 0xffffff], sp: o.heavy ? 10 : 6, life: 0.4, size: o.heavy ? 0.24 : 0.16, drag: 3 }); FX.blast(p, col, o.heavy ? 1.6 : 0.7, 0.22, 0.8); FX.shake(o.heavy ? 0.6 : 0.18); G.freeze = Math.max(G.freeze, o.heavy ? 0.07 : 0.02); sfx(o.heavy ? 'heavy' : 'hit'); } };
+    cine = Object.assign(rec, { C: C, V: V, X: X, t: -intro, intro: intro, k: k, sc: null, i: 0, t0: now, bg: false }); C.duel = V.duel = cine; duels.push(cine);
     $('#cine').classList.add('on'); $('#hud').classList.add('cine'); joy.id = null; joy.x = joy.y = 0; $('#joy').hidden = true; const col = '#' + new THREE.Color(C.def.color).getHexString();
     $('#card small').textContent = k ? '스킬' : '궁극기'; $('#cardName').textContent = k ? C.def.skills[k - 1].name : C.def.ult.name; $('#cardName').style.color = col; $('#cardWho').textContent = C.def.name; $('#card').classList.add('on');
     FX.dim(true); sfx(k ? 'whoosh' : 'charge'); FX.flash(col, k ? 0.22 : 0.4, 0.35); FX.ring(C.pos(0), C.def.color, 5, 0.6);
@@ -2476,23 +2548,20 @@ window.CHARS = [
     G.mode = 'fight';
   }
   function endCine() {
-    const c = cine, C = c.C, V = c.V, after = c.sc && c.sc.after; if (c.sc && c.sc.end) c.sc.end(); cine = null; cineOff(C, V);
+    const c = cine, C = c.C, V = c.V, after = c.sc && c.sc.after; if (c.sc && c.sc.end) c.sc.end(); cine = null; dropDuel(c); cineOff(C, V);
+    if (M.net) G.net.ev('cend', [C.slot, V.slot, c.k, c.dmg, after === 'hit' ? 1 : 0]);
     if (G.dist(C, V) < 0.9) { const n = C.fwd(); C.x -= n[0] * 0.6; C.z -= n[1] * 0.6; clampArena(C); }
     if (C.local) { setFree(C); C.iframe = 0.4; } else { C.st = 'free'; C.play('idle'); }
-    if (V.hp <= 0) { if (V.local) setSt(V, 'ko'); else V.st = 'ko'; V.play('down'); V.clipT = 1; V.vy = 0; fighterDown(C, V); }
-    else if (after === 'hit') { if (V.local) { setSt(V, 'hit'); V.stun = 0.45; } else { V.st = 'hit'; V.stT = 0; V.pred = 0.45; } V.play('hit'); }
-    else { if (V.local) { setSt(V, 'down'); V.stT = 0.55; } else V.st = 'down'; V.vy = 0; V.landed = true; V.play('down'); V.clipT = 1; }
+    settleV(C, V, after);
     if (M.net && M.pend) { const p = M.pend; M.pend = null; G.netPhaseIn(p); }
   }
   /* 다른 화면에서 궁극기를 썼다 */
   G.netUlt = function (a) {
     if (!M || !M.net) return; const C = M.fs[a[0]], V = M.fs[a[1]], k = a[2] | 0; if (!C || !V || C.local || C === V) return; if (k && !(G.SCUTS[C.def.id] && G.SCUTS[C.def.id][k - 1])) return;
-    if (G.mode === 'cine' && cine) {
-      if (cine.t > -0.45 || cine.C.slot < C.slot) return;       // 동시에 눌렀으면 번호가 앞선 쪽만 나간다
-      const c = cine; cine = null; if (c.sc && c.sc.end) c.sc.end(); cineOff(c.C, c.V); if (!c.k) c.C.ult = 100;
-      for (const f of [c.C, c.V]) if (f.local && f.hp > 0) setFree(f);
-    }
-    if (G.mode !== 'fight') return;
+    if (G.mode !== 'fight' && G.mode !== 'cine') return;
+    const cf = []; for (const f of [C, V]) if (f.duel && cf.indexOf(f.duel) < 0) cf.push(f.duel);
+    for (const x of cf) if (x.k || now - x.t0 > 0.8 || x.C.slot < C.slot) return;       // 같은 사람이 낀 컷씬이 겹치면 번호가 앞선 쪽만 나간다
+    for (const x of cf) cancelDuel(x);
     G.startUlt(C, V, true, k);
   };
 
@@ -2502,14 +2571,17 @@ window.CHARS = [
   function aiCmd(f, o, dt, c) {
     const A = f.ai, df = A.diff, d = G.dist(f, o), reach = f.def.reach; A.t -= dt;
     c.mx = A.mx; c.mz = A.mz; c.atk = c.dodge = c.s1 = c.s2 = c.ult = c.guard = false;
+    if (o.duel) { c.mx = c.mz = 0; return; }       // 상대가 컷씬 중이면 기다린다
     if ((o.st === 'atk' || o.st === 'skill') && A.seen !== o.atkSeq) { A.seen = o.atkSeq; if ((f.st === 'free' || f.st === 'guard') && d < 6) { if (Math.random() < [0.06, 0.24, 0.42][df]) A.dodgeAt = [0.24, 0.15, 0.08][df]; else if (f.gd > 30 && Math.random() < [0.08, 0.22, 0.4][df]) A.guardT = rnd(0.4, 0.8); } }
     if (f.st === 'hit' && f.def.skills[0].rev && f.cds[0] <= 0 && d < 1.9 && Math.random() < dt * [0.8, 2, 5][df]) c.s1 = true;
     if (A.dodgeAt > 0) { A.dodgeAt -= dt; if (A.dodgeAt <= 0) { c.dodge = true; c.mx = Math.random() < 0.5 ? -1 : 1; c.mz = -0.4; } }
     if (A.guardT > 0) { A.guardT -= dt; c.guard = true; c.mx = c.mz = 0; return; }
+    if (f.sta < 12 && !(A.rest > 0) && f.st === 'free') A.rest = rnd(0.9, 1.5);       // 숨 고르기
+    if (A.rest > 0) { A.rest -= dt; A.want = null; c.mz = d < 3.5 ? -0.8 : 0; c.mx = A.mx || 0.6; if (f.ult >= 100 && alive(o) && !o.duel && G.canHit(o) && d < 6 && Math.random() < dt * 2) c.ult = true; return; }
     if (A.t <= 0) {
       A.t = [0.36, 0.2, 0.12][df] * rnd(0.7, 1.3); const r = Math.random(), k2 = Math.random() < 0.5 ? 1 : 0, rg = (k2 ? RNG2 : RNG)[f.def.id] || [0, 4], kind = f.def.skills[k2].ai; A.want = null;
       const okS = f.cds[k2] <= 0 && !(f.seal > 0) && (kind === 'heal' ? (f.hp < f.def.hp * 0.62 && d > 2.8) : kind === 'buff' ? (!(f.buffT > 0) && d > 2.8) : (d >= rg[0] && d <= rg[1] && G.canHit(o)));
-      if (f.ult >= 100 && alive(o) && o.st !== 'down' && o.st !== 'getup' && r < [0.2, 0.5, 0.85][df]) A.want = 'ult';
+      if (f.ult >= 100 && alive(o) && !o.duel && o.st !== 'down' && o.st !== 'getup' && r < [0.2, 0.5, 0.85][df]) A.want = 'ult';
       else if (okS && r < (kind ? 0.8 : [0.22, 0.45, 0.7][df])) A.want = k2 ? 's2' : 's1';
       else if (d > reach + 0.1) { A.mz = 1; A.mx = Math.random() < 0.3 ? (Math.random() < 0.5 ? -0.7 : 0.7) : 0; if (rg[0] >= 2.5 && f.cds[k2] < 1.2 && d > rg[0] && d < 7) { A.mz = 0; A.mx = Math.random() < 0.5 ? -1 : 1; } }
       else if (o.st === 'down' || o.st === 'getup' || !alive(o)) { A.mz = -0.6; A.mx = 0; }
@@ -2594,7 +2666,7 @@ window.CHARS = [
   /* 방장이 진행 단계를 정해 손님에게 알린다 */
   function netPhase(p, a, b, c) { M.phN++; M.ph = [M.phN, p, M.round, M.wins[0], M.wins[1], a || 0, b || 0, c == null ? -1 : c]; }
   function startRound() {
-    M.round++; M.time = isTeam() ? 120 : 90; clearProjs(); FX.reset(); G.timeScale = 1; G.freeze = 0; gimInit();
+    M.round++; M.time = isTeam() ? 120 : 90; duels = []; clearProjs(); FX.reset(); G.timeScale = 1; G.freeze = 0; gimInit();
     const T = [[0.6, 3.0, Math.PI], [-0.6, -2.4, 0]];
     for (let t = 0; t < 2; t++) { const ms = M.fs.filter(f => f.team === t), es = M.fs.filter(f => f.team !== t), b = T[t];
       ms.forEach((f, i) => { G.disposeClones(f); f.reset(b[0] + (i - (ms.length - 1) / 2) * 2.2 * (t ? -1 : 1), b[1], b[2]); f.net = null; f.raw = null; f.acSeen = undefined; f.ac = (f.ac || 0) + 1; f.an = 'fr'; f.ult = Math.min(f.ult, 50); f.pose.set(G.POSES.stance); f.tgt = es[i % es.length]; if (f.ai) { f.ai.want = null; f.ai.guardT = 0; f.ai.dodgeAt = 0; } }); }
@@ -2612,12 +2684,13 @@ window.CHARS = [
   }
   function teamDead(t) { return M.fs.filter(f => f.team === t).every(f => f.hp <= 0 && (f.local || !f.net || f.net.hp <= 0)); }
   function roundCheck(vic) {
-    if (G.mode !== 'fight' && G.mode !== 'cine') return; if (G.mode === 'cine') return;
+    if (G.mode !== 'fight' || duels.length) return;       // 컷씬이 도는 동안에는 라운드를 끝내지 않는다
     const d0 = teamDead(0), d1 = teamDead(1); if (!d0 && !d1) return;
     koEnter(d0 ? 1 : 0, vic || M.fs.find(f => f.team === (d0 ? 0 : 1)), false);
   }
   function koEnter(winT, vic, timeup) {
-    if (G.mode === 'ko') return; G.mode = 'ko'; modeT = 0; M.winT = winT; M.focus = vic || M.fs.find(f => f.team !== winT); clearProjs();
+    if (G.mode === 'ko') return; for (const d of duels.slice()) if (d !== cine) { dropDuel(d); for (const f of [d.C, d.V]) { if (f.local) { if (f.hp > 0 && f.st === 'cine') setFree(f); } else freePup(f); } }
+    G.mode = 'ko'; modeT = 0; M.winT = winT; M.focus = vic || M.fs.find(f => f.team !== winT); clearProjs();
     if (timeup) { banner('시간 종료', '', 1500); sfx('bell'); } else { banner('K.O.', '', 1500); sfx('ko'); FX.flash('#fff', 0.8, 0.45); FX.lines('#ffffff', 0.5); FX.shake(1.0); G.freeze = Math.max(G.freeze, 0.2); fovKick = Math.max(fovKick, 9); }
     for (const f of M.fs) if (f.local && f.st !== 'ko' && f.hp > 0) { endScript(f); f.y = 0; setFree(f); }
     if (M.net && M.host) netPhase('ko', winT, timeup ? 1 : 0, M.focus ? M.focus.slot : -1);
@@ -2656,10 +2729,10 @@ window.CHARS = [
   /* 방장: 나간 사람의 캐릭터를 컴퓨터가 넘겨받는다 */
   G.netTake = (id, msg) => {
     if (!M || !M.net || !M.host) return; let n = 0;
-    for (const f of M.fs) if (f.own === id && !f.local) { f.own = ''; f.puppet = false; f.local = true; f.net = null; f.raw = null; f.ai = mkAI(1); n++; if (f.hp > 0 && f.st !== 'cine') { endScript(f); f.y = 0; setFree(f); } }
+    for (const f of M.fs) if (f.own === id && !f.local) { f.own = ''; f.puppet = false; f.local = true; f.net = null; f.raw = null; f.ai = mkAI(1); n++; if (f.hp > 0 && f.st !== 'cine') { endScript(f); f.y = 0; setFree(f); } if (f.duel && f.duel.bg) finishDuel(f.duel, 0, 'hit', true); }
     if (n && msg) FX.pop(msg, 'sm', '#f2efe8');
   };
-  const snapOf = f => { const r = v => Math.round(v * 100) / 100; return [r(f.x), r(f.z), r(f.y), r(f.face), f.st, Math.round(f.hp), Math.round(f.ult), f.ac || 0, f.an || 'fr', r(f.mv), r(f.tilt), f.slow > 0 ? 1 : 0, M.round, f.bf || 0, Math.round(f.gd), f.tgt ? f.tgt.slot : -1, f.sl ? 1 : 0]; };
+  const snapOf = f => { const r = v => Math.round(v * 100) / 100; return [r(f.x), r(f.z), r(f.y), r(f.face), f.st, Math.round(f.hp), Math.round(f.ult), f.ac || 0, f.an || 'fr', r(f.mv), r(f.tilt), f.slow > 0 ? 1 : 0, M.round, f.bf || 0, Math.round(f.gd), f.tgt ? f.tgt.slot : -1, f.sl ? 1 : 0, f.tk]; };
   /* 내가 움직이는 캐릭터의 상태. 방장은 다른 손님에게 받은 상태도 함께 전한다(except: 받는 사람) */
   G.netSnap = (except) => {
     if (!M || !M.net) return null; const f = {};
@@ -2669,15 +2742,29 @@ window.CHARS = [
   G.netStates = (map, from, ph) => {
     if (!M || !M.net) return;
     for (const k in map) { const f = M.fs[k], s = map[k]; if (!f || f.local || !Array.isArray(s) || s[12] !== M.round) continue; if (from != null && f.own !== from) continue;
-      f.raw = s; f.net = { x: +s[0] || 0, z: +s[1] || 0, y: +s[2] || 0, face: +s[3] || 0, st: String(s[4]), hp: clamp(+s[5] || 0, 0, f.def.hp), ult: clamp(+s[6] || 0, 0, 100), ac: s[7], an: s[8], mv: +s[9] || 0, tilt: +s[10] || 0, slow: s[11], bf: s[13] > 0 ? 1 : s[13] < 0 ? -1 : 0, gd: clamp(+s[14] || 0, 0, GMAX), sl: s[16] ? 1 : 0 };
+      f.raw = s; f.net = { x: +s[0] || 0, z: +s[1] || 0, y: +s[2] || 0, face: +s[3] || 0, st: String(s[4]), hp: clamp(+s[5] || 0, 0, f.def.hp), ult: clamp(+s[6] || 0, 0, 100), ac: s[7], an: s[8], mv: +s[9] || 0, tilt: +s[10] || 0, slow: s[11], bf: s[13] > 0 ? 1 : s[13] < 0 ? -1 : 0, gd: clamp(+s[14] || 0, 0, GMAX), sl: s[16] ? 1 : 0 }; if (Array.isArray(s[17])) f.tk = s[17].map(v => +v || 0);
       const t = M.fs[s[15]]; if (t && t.team !== f.team) f.tgt = t; }
     if (!M.host && ph && ph[8] != null && ph[2] === M.round) M.time = +ph[8] || 0;
   };
   function endMatch() {
-    if (!M) return; clearProjs(); G.hideProps(); gimHide(); GM = null; if (cine) { if (cine.sc && cine.sc.end) cine.sc.end(); cine = null; }
+    $('#stat').hidden = true; if (!M) return; clearProjs(); G.hideProps(); gimHide(); GM = null; if (cine) { if (cine.sc && cine.sc.end) cine.sc.end(); cine = null; } duels = []; G.bgMute = false;
     for (const f of M.fs) { endScript(f); G.disposeClones(f); f.trail.dispose(); f.rig.dispose(); if (f.mk) { scene.remove(f.mk); f.mk.material.dispose(); f.mk.children[0].material.dispose(); } if (f.gEl) f.gEl.remove(); if (f.tEl) f.tEl.remove(); }
     M = null; G.music(false); $('#cine').classList.remove('on'); $('#hud').classList.remove('cine'); $('#card').classList.remove('on'); $('#ggs').innerHTML = ''; $('#spec').hidden = true; FX.reset(); G.timeScale = 1; G.pixelate(false); G.dimLights(1);
   }
+  /* 딜 기록 결과창 */
+  function statRows() {
+    const fs = M.fs, deal = fs.map(f => fs.reduce((a, v) => a + (v.tk && +v.tk[f.slot] || 0), 0)), take = fs.map(f => (f.tk || []).reduce((a, v) => a + (+v || 0), 0)), mx = Math.max(1, ...deal);
+    return fs.map((f, i) => ({ f: f, deal: Math.round(deal[i]), take: Math.round(take[i]), w: deal[i] / mx })).sort((a, b) => b.deal - a.deal);
+  }
+  function showStat() {
+    if (!M) return; const L = $('#statL'); L.innerHTML = '';
+    statRows().forEach((r, i) => { const k = isTeam() ? sideOf(r.f) : (r.f === M.p ? 'me' : 'en'), e = document.createElement('div'); e.className = 'sr ' + k;
+      e.innerHTML = '<span class="rk"></span><img alt=""><b></b><em></em><span class="br"><i></i></span><span class="tk"></span>';
+      e.children[0].textContent = i + 1; e.children[1].src = faces[r.f.idx] || ''; e.children[2].textContent = r.f.def.name; const s = document.createElement('small'); s.textContent = k === 'me' ? '나' : k === 'al' ? '우리 팀' : '상대'; e.children[2].appendChild(s);
+      e.children[3].textContent = r.deal; e.children[4].firstChild.style.width = Math.round(r.w * 100) + '%'; e.children[5].textContent = '받은 피해 ' + r.take; L.appendChild(e); });
+    $('#stat').hidden = false;
+  }
+  $('#resStat').addEventListener('click', showStat); $('#statX').addEventListener('click', () => { $('#stat').hidden = true; }); $('#stat').addEventListener('click', e => { if (e.target === $('#stat')) $('#stat').hidden = true; });
   function toMenu(msg) { const wasNet = M && M.net; endMatch(); G.setMap(0); G.mode = 'menu'; $('#hud').hidden = true; $('#result').hidden = true; $('#menu').hidden = false; if (wasNet) G.net.toLobby(); menuMsg = typeof msg === 'string' ? msg : ''; drawMenu(); }
   $('#bExit').addEventListener('click', () => toMenu()); $('#resMenu').addEventListener('click', () => toMenu());
   $('#resAgain').addEventListener('click', () => { if (M.net) { if (M.host && !G.net.start()) toMenu('새로 들어온 친구가 캐릭터를 고르면 다시 시작할 수 있어.'); return; } const c = M.cfg, my = M.my, d = M.diff, mp = mapSel < 0 ? pickMap(-1) : M.map; startMatch(c, my, d, null, mp); });
@@ -2693,7 +2780,7 @@ window.CHARS = [
     $('#u1').style.transform = 'scaleX(' + (p.ult / 100) + ')'; $('#u2').style.transform = 'scaleX(' + (e.ult / 100) + ')';
     $('#ug1').classList.toggle('full', p.ult >= 100); $('#ug2').classList.toggle('full', e.ult >= 100);
     $('#timer').textContent = Math.ceil(Math.max(0, M.time));
-    { const sg = $('#sg1').children, st = p.sta == null ? 100 : p.sta; for (let i = 0; i < 3; i++) sg[i].style.setProperty('--p', Math.round(Math.max(0, Math.min(1, st / (100 / 3) - i)) * 100) + '%'); $('#bDodge').classList.toggle('dry', st < 100 / 3 - 0.5); $('#cdD').style.height = Math.round(100 - st) + '%'; }
+    { const st = p.sta == null ? 100 : p.sta; $('#sgi').style.transform = 'scaleX(' + clamp(st / 100, 0, 1) + ')'; $('#sg1').classList.toggle('low', st < STA.dash); $('#bDodge').classList.toggle('dry', st < STA.dash); $('#cdD').style.height = Math.round(clamp(1 - st / STA.dash, 0, 1) * 100) + '%'; }
     const sl = p.seal > 0; $('#cdS1').style.height = sl ? '100%' : (p.cds[0] / p.def.skills[0].cd * 100) + '%'; $('#cdS2').style.height = sl ? '100%' : (p.cds[1] / p.def.skills[1].cd * 100) + '%'; $('#cdU').style.height = ((1 - p.ult / 100) * 100) + '%';
     $('#bUlt').classList.toggle('rdy', p.ult >= 100); $('#kS1').classList.toggle('off', sl || p.cds[0] > 0); $('#kS2').classList.toggle('off', sl || p.cds[1] > 0); $('#kU').classList.toggle('off', p.ult < 100); $('#kU').classList.toggle('rdy', p.ult >= 100);
     const bf = $('#bf1'); bf.textContent = (p.bf > 0 ? '공격력▲ ' + Math.ceil(p.buffT) : p.bf < 0 ? '공격력▼ ' + Math.ceil(p.buffT) : '') + (sl ? ' 스킬 봉인 ' + Math.ceil(p.seal) : ''); bf.className = 'bf' + (sl ? ' sl' : p.bf > 0 ? ' up' : p.bf < 0 ? ' dn' : '');
@@ -2726,7 +2813,7 @@ window.CHARS = [
       let s = null; if (on && f.hp > 0 && f.rig.root.visible) s = scr(tv3.set(f.x, f.y + f.rig.headY + 0.34, f.z));
       if (!s) { if (f.tEl) f.tEl.hidden = true; continue; }
       if (!f.tEl) { const k = sideOf(f), e = f.tEl = document.createElement('div'); e.className = 'ht ' + k; e.innerHTML = '<b></b><i><u></u></i>'; e.firstChild.textContent = k === 'me' ? '나' : (k === 'al' ? '우리 팀 · ' : '상대 · ') + f.def.name; $('#tags').appendChild(e); }
-      const el = f.tEl; el.hidden = false; el.style.left = Math.round(s[0]) + 'px'; el.style.top = Math.round(Math.max(54, s[1])) + 'px'; el.classList.toggle('hot', f === tg && f.team !== M.p.team);
+      const el = f.tEl; el.hidden = false; el.style.left = Math.round(s[0]) + 'px'; el.style.top = Math.round(Math.max(54, s[1])) + 'px'; el.classList.toggle('hot', f === tg && f.team !== M.p.team && !f.duel); el.classList.toggle('du', !!f.duel);
       el.lastChild.firstChild.style.transform = 'scaleX(' + clamp(f.hp / f.def.hp, 0, 1) + ')';
     }
   }
@@ -2781,7 +2868,7 @@ window.CHARS = [
     if (f.local) { if (e.k === 'cola') G.heal(f, 135); else if (e.kind === 0) G.setBuff(f, 1.25, 8); else if (e.kind === 1) G.heal(f, 165); else f.haste = 8; if (M.net) G.net.ev('gim', [e.id, f.slot]); }
     G.say(f, e.k === 'cola' ? '콜라 득템!' : FOOD[e.kind].nm + '!' + (FOOD[e.kind].say ? ' ' + FOOD[e.kind].say : ''), e.k === 'cola' ? '#7dffa0' : FOOD[e.kind].css);
   }
-  G.netGim = function (a) { if (!M || !GM) return; const e = GM.evs.find(x => x.id === (a[0] | 0)), f = M.fs[a[1] | 0]; if (e && f && !f.local) gimTake(e, f); };
+  G.netGim = function (a) { if (!M || !GM) return; const e = GM.evs.find(x => x.id === (a[0] | 0)), f = M.fs[a[1] | 0]; if (e && f && !f.local) quiet(() => gimTake(e, f)); };
   function gimStep(dt) {
     if (!GM) return; const el = GM.T0 - M.time, mine = M.p; let wi = 0, li = 0, ci = 0, bi = 0, ki = 0, pi = 0, fi = 0, mi = 0, bell = 0; gimHide();
     for (const e of GM.evs) {
@@ -2828,6 +2915,34 @@ window.CHARS = [
 
   /* ---------- 한 프레임 ---------- */
   let slowAcc = 0, slowN = 0;
+  /* 싸움 한 걸음. bg: 내가 컷씬을 보는 동안 뒤에서 계속되는 싸움(컷씬 속 두 사람은 빼고, 이펙트 없이) */
+  function fightStep(dt, rdt, bg) {
+    if (!M.net || M.host) M.time -= dt;
+    if (!bg) playerCmd(rdt);
+    for (const f of M.fs) {
+      if (f.duel) continue;
+      retarget(f);
+      if (f === M.p) { if (f.ai) aiCmd(f, f.tgt, dt, pc); step(f, f.tgt, dt, pc); if (pc.used) inp[pc.used] = 0; }
+      else if (f.local) { if (f.ai) aiCmd(f, f.tgt, dt, f.cmd); step(f, f.tgt, dt, f.cmd); }
+      else puppetStep(f, f.tgt, dt);
+      if (G.mode !== 'fight') break;
+    }
+    if (G.mode !== 'fight') return;
+    stepProjs(dt); gimStep(dt); stepDuels(dt);
+    const fs = M.fs;
+    for (let i = 0; i < fs.length; i++) for (let j = i + 1; j < fs.length; j++) {
+      const a = fs[i], b = fs[j]; if (a.hp <= 0 || b.hp <= 0 || a.duel || b.duel || a.st === 'held' || b.st === 'held' || a.y >= 0.5 || b.y >= 0.5) continue;
+      const d = G.dist(a, b); if (d >= 0.75) continue; const n = d > 0.01 ? [(b.x - a.x) / d, (b.z - a.z) / d] : [0, -1], k = (0.75 - d) / 2;
+      if (a.local) { a.x -= n[0] * k; a.z -= n[1] * k; clampArena(a); } if (b.local) { b.x += n[0] * k; b.z += n[1] * k; clampArena(b); }
+    }
+    if (bg) return;
+    if (G.mode === 'fight' && (!M.net || M.host)) roundCheck(null);
+    if (M.time <= 0 && G.mode === 'fight' && !duels.length && (!M.net || M.host)) timeUp();
+  }
+  function bgFight(rdt) {
+    const fr = G.freeze, ts = G.timeScale, fk = fovKick; G.bgMute = true; G.mode = 'fight';
+    try { fightStep(rdt, rdt, true); } finally { if (G.mode === 'fight') G.mode = 'cine'; G.bgMute = false; G.freeze = fr; G.timeScale = ts; fovKick = fk; }
+  }
   function frame(rdt) {
     now += rdt; G.net.tick(rdt);
     if (G.mode === 'menu' || G.mode === 'load') { const a = now * 0.07; camera.position.set(Math.sin(a) * 6 + 1, 2.6, 7.5 + Math.cos(a) * 1.2); camera.lookAt(-3, 1.5, -4); FX.update(rdt); renderer.render(scene, camera); return; }
@@ -2835,38 +2950,18 @@ window.CHARS = [
     if (!G.map && Math.random() < rdt * 2.2) FX.emit('Q', rnd(-9, 9), rnd(4, 6.5), rnd(-7, 7), rnd(0.4, 1.4), -rnd(0.5, 1.1), rnd(-0.5, 0.5), [0xc9762a, 0x8a5a2a, 0xa9862a][(Math.random() * 3) | 0], 0.07, 0.07, 6, 0, 0, 0.9);
     if (G.freeze > 0) { G.freeze -= rdt; dt = 0; }
     if (G.mode === 'intro') { for (const f of M.fs) { f.walk = true; f.mv = 0; if (!f.local) puppetStep(f, f.tgt, dt); } fightCam(); if (modeT > 2.1) { G.mode = 'fight'; modeT = 0; } }
-    else if (G.mode === 'fight') {
-      if (!M.net || M.host) M.time -= dt;
-      playerCmd(rdt);
-      for (const f of M.fs) {
-        retarget(f);
-        if (f === M.p) { if (f.ai) aiCmd(f, f.tgt, dt, pc); step(f, f.tgt, dt, pc); if (pc.used) inp[pc.used] = 0; }
-        else if (f.local) { if (f.ai) aiCmd(f, f.tgt, dt, f.cmd); step(f, f.tgt, dt, f.cmd); }
-        else puppetStep(f, f.tgt, dt);
-        if (G.mode !== 'fight') break;
-      }
-      if (G.mode === 'fight') {
-        stepProjs(dt); gimStep(dt);
-        const fs = M.fs;
-        for (let i = 0; i < fs.length; i++) for (let j = i + 1; j < fs.length; j++) {
-          const a = fs[i], b = fs[j]; if (a.hp <= 0 || b.hp <= 0 || a.st === 'held' || b.st === 'held' || a.y >= 0.5 || b.y >= 0.5) continue;
-          const d = G.dist(a, b); if (d >= 0.75) continue; const n = d > 0.01 ? [(b.x - a.x) / d, (b.z - a.z) / d] : [0, -1], k = (0.75 - d) / 2;
-          if (a.local) { a.x -= n[0] * k; a.z -= n[1] * k; clampArena(a); } if (b.local) { b.x += n[0] * k; b.z += n[1] * k; clampArena(b); }
-        }
-        if (G.mode === 'fight' && (!M.net || M.host)) roundCheck(null);
-        if (M.time <= 0 && G.mode === 'fight' && (!M.net || M.host)) timeUp();
-      }
-      if (G.mode === 'fight' || G.mode === 'ko') fightCam();
-    }
-    else if (G.mode === 'cine') stepCine(dt);
+    else if (G.mode === 'fight') { fightStep(dt, rdt, false); if (G.mode === 'fight' || G.mode === 'ko') fightCam(); }
+    else if (G.mode === 'cine') { stepCine(dt); if (G.mode === 'cine' && cine && isTeam()) bgFight(rdt); }
     else if (G.mode === 'ko') {
       G.timeScale = modeT < 0.9 ? 0.25 : 1; for (const f of M.fs) { if (f.local) step(f, f.tgt || f, dt, IDLE); else puppetStep(f, f.tgt || f, dt); } fightCam();
       const L = M.focus; if (L) wantLook.set(L.x, 0.8 + L.y * 0.5, L.z); if (modeT > 2.5 && (!M.net || M.host)) { G.timeScale = 1; afterKO(); }
     }
     else if (G.mode === 'result') { const w = M.winner, a = modeT * 0.5 + 0.6; wantPos.set(clamp(w.x + Math.sin(w.face + a) * 3.0, -9, 9), 1.25, clamp(w.z + Math.cos(w.face + a) * 3.0, -6.7, 7.7)); wantLook.set(w.x, 1.2, w.z); camRate = 3; for (const f of M.fs) if (f.local && f.team !== M.winT) step(f, f.tgt || w, dt, IDLE); }
-    if (M) { for (const f of M.fs) { f.sync(dt); if (dt > 0) statusFx(f); } applyCam(rdt); markers(); camera.updateMatrixWorld(); guardHud(rdt); teamTags(); hudT += rdt; if (hudT > 0.05) { hudT = 0; hud(); } }
+    const solo = M && G.mode === 'cine' && cine && isTeam() ? cine : null;       // 내 컷씬: 두 사람만 보인다
+    if (M) { for (const f of M.fs) { f.sync(dt); if (dt > 0) { G.bgMute = !!solo && f.duel !== solo; statusFx(f); G.bgMute = false; } } applyCam(rdt); markers(); camera.updateMatrixWorld(); guardHud(rdt); teamTags(); hudT += rdt; if (hudT > 0.05) { hudT = 0; hud(); } }
     FX.update(dt === 0 ? rdt * 0.2 : dt);
-    renderer.render(scene, camera);
+    if (solo) { const hid = [], H = o => { if (o && o.visible) { o.visible = false; hid.push(o); } }; for (const f of M.fs) if (f.duel !== solo) { H(f.rig.root); H(f.trail.m); if (f._cl) f._cl.forEach(c => H(c.rig.root)); } for (const p of projs) if (!p.dead) H(p.m); renderer.render(scene, camera); for (const o of hid) o.visible = true; }
+    else renderer.render(scene, camera);
     // 느린 기기: 해상도를 낮추고, 그래도 느리면 그림자를 끈다
     if (G.mode === 'fight') { slowAcc += rdt; slowN++; if (slowN >= 120) { const avg = slowAcc / slowN; slowAcc = 0; slowN = 0; if (avg > 0.043 && quality < 2) { quality++; if (quality === 1) { curPR = Math.max(1, curPR * 0.7); renderer.setPixelRatio(curPR); renderer.setSize(innerWidth, innerHeight, false); } else { G.lights.sun.castShadow = false; } } } }
   }
@@ -2987,7 +3082,7 @@ window.CHARS = [
   fonts.then(() => {
     G.buildArena(); resize(); shootFaces(); resize();
     G.mode = 'menu'; $('#loadmsg').textContent = ''; G.net.init(); drawMenu();
-    G.dbg = { gim: () => GM, view: function (px, py, pz, lx, ly, lz) { M.fs.forEach(f => f.sync(0)); camera.position.set(px, py, pz); camera.lookAt(lx, ly, lz); renderer.render(scene, camera); }, frame: frame, press: press, keys: keys, inp: inp, menu: () => ({ mode: menuMode, sel: sel, unlocked: unlocked }), pick: pick, auto: (f) => { (f || M.p).ai = mkAI(1); }, start: startMatch, M: () => M, cine: () => cine, hud: hud, toMenu: toMenu, camPos: camPos, camLook: camLook, unlock: unlock, hidClose: hidClose, setSt: setSt, setFree: setFree, takeHit: takeHit, startSkill: startSkill, faces: faces };
+    G.dbg = { duels: () => duels, statRows: statRows, gim: () => GM, view: function (px, py, pz, lx, ly, lz) { M.fs.forEach(f => f.sync(0)); camera.position.set(px, py, pz); camera.lookAt(lx, ly, lz); renderer.render(scene, camera); }, frame: frame, press: press, keys: keys, inp: inp, menu: () => ({ mode: menuMode, sel: sel, unlocked: unlocked }), pick: pick, auto: (f) => { (f || M.p).ai = mkAI(1); }, start: startMatch, M: () => M, cine: () => cine, hud: hud, toMenu: toMenu, camPos: camPos, camLook: camLook, unlock: unlock, hidClose: hidClose, setSt: setSt, setFree: setFree, takeHit: takeHit, startSkill: startSkill, faces: faces };
     requestAnimationFrame(tick);
   });
 })();
